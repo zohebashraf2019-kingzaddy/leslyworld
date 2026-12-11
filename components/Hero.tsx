@@ -39,7 +39,7 @@ export function Hero() {
           <motion.span
             aria-hidden
             className="script block text-[clamp(6rem,19vw,17rem)] leading-[1.05]"
-            style={{ paddingInline: "0.06em" }}
+            style={{ padding: "0.12em 0.14em 0.38em 0.06em", margin: "-0.12em 0 -0.38em" }}
             initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
             animate={{ clipPath: "inset(0 0% 0 0)" }}
             transition={{ delay: 0.2, duration: 1.8, ease: [0.6, 0.05, 0.2, 1] }}
