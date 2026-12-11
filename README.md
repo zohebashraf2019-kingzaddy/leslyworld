@@ -41,3 +41,7 @@ npm run dev
 
 ---
 Designed & Developed by [Nexora Digital LLC](https://www.nexoradigital.live/)
+
+## Logo
+The chosen logo is **The Signature**: "Lesley" set in Pinyon Script with IZQUIERDO in spaced Manrope capitals (`components/Logo.tsx`).
+Ready-made files are in `public/brand/`: transparent PNGs in onyx, ivory and champagne, plus a 1024 px monogram. The browser-tab and Apple icons are `app/icon.png` and `app/apple-icon.png`.

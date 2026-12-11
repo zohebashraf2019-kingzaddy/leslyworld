@@ -35,12 +35,26 @@ export function Hero() {
         <motion.p className="eyebrow text-champagne" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 1.2 }}>
           {site.handle} · {site.location}
         </motion.p>
-        <h1 className="display mt-4 overflow-hidden text-[clamp(5.5rem,22vw,20rem)] tracking-[0.04em]" aria-label="Lesley">
-          {"LESLEY".split("").map((c, i) => (
-            <motion.span key={i} aria-hidden className="inline-block" initial={{ y: "110%" }} animate={{ y: "0%" }} transition={{ delay: 0.15 + i * 0.07, duration: 1.3, ease }}>
-              {c}
-            </motion.span>
-          ))}
+        <h1 className="mt-2" aria-label="Lesley Izquierdo">
+          <motion.span
+            aria-hidden
+            className="script block text-[clamp(6rem,19vw,17rem)] leading-[1.05]"
+            style={{ paddingInline: "0.06em" }}
+            initial={reduce ? false : { clipPath: "inset(0 100% 0 0)" }}
+            animate={{ clipPath: "inset(0 0% 0 0)" }}
+            transition={{ delay: 0.2, duration: 1.8, ease: [0.6, 0.05, 0.2, 1] }}
+          >
+            Lesley
+          </motion.span>
+          <motion.span
+            aria-hidden
+            className="mt-[clamp(0.6rem,2.4vw,2.6rem)] block pl-[0.5em] text-[clamp(0.8rem,1.6vw,1.35rem)] font-semibold uppercase tracking-[0.5em]"
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.4, duration: 1 }}
+          >
+            Izquierdo
+          </motion.span>
         </h1>
         <div className="mt-2 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 1.1, ease }}>

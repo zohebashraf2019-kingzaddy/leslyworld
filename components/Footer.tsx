@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/content";
 import { InstagramIcon, TikTokIcon } from "./Icons";
+import { Logo } from "./Logo";
 
 export function Footer() {
   return (
@@ -8,7 +9,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1600px] px-5 pt-24 pb-10 md:px-10">
         <div className="grid gap-16 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <p className="display text-[clamp(4rem,12vw,10rem)] tracking-[0.08em]">LESLEY</p>
+            <Logo size={6.5} className="!items-start [&>span:first-child]:!pl-0 [&>span:last-child]:!pl-[0.2em]" />
             <p className="eyebrow mt-4 text-champagne">{site.footerTagline}</p>
             <div className="mt-8 flex gap-3">
               <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Lesley on Instagram" className="grid h-11 w-11 place-items-center border border-ivory/25 transition hover:border-champagne hover:text-champagne">

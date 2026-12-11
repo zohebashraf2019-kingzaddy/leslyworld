@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { nav, site } from "@/lib/content";
+import { Logo } from "./Logo";
 
 export function Header() {
   const pathname = usePathname();
@@ -30,8 +31,8 @@ export function Header() {
         }`}
       >
         <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-5 md:px-10">
-          <Link href="/" className="display text-2xl tracking-[0.32em] md:text-[1.7rem]" aria-label="Lesley, home">
-            LESLEY
+          <Link href="/" className="-mt-1" aria-label="Lesley Izquierdo, home">
+            <Logo size={2.1} />
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">
             {nav.slice(1).map((n) => (
@@ -74,7 +75,7 @@ export function Header() {
             aria-label="Menu"
           >
             <div className="flex h-20 items-center justify-between px-5 md:px-10">
-              <span className="display text-2xl tracking-[0.32em]">LESLEY</span>
+              <Logo size={2.1} />
               <button onClick={() => setOpen(false)} className="eyebrow h-11 px-2" aria-label="Close menu">
                 Close
               </button>
