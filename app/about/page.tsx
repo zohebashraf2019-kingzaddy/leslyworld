@@ -41,11 +41,21 @@ export default function About() {
             {milestones.map((m, i) => (
               <div key={m.id} className={`grid items-center gap-10 md:grid-cols-2 md:gap-20 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
                 <Reveal>
-                  <div className="relative mx-auto aspect-[3/4] max-w-md overflow-hidden">
-                    {m.video ? (
-                      <video src={m.video} poster={m.poster} controls playsInline preload="none" className="absolute inset-0 h-full w-full object-cover" aria-label={m.alt} />
-                    ) : (
-                      <Image src={m.image!} alt={m.alt} fill sizes="(min-width:768px) 40vw, 100vw" className="object-cover" />
+                  <div className="relative mx-auto max-w-md">
+                    <div className="relative aspect-[3/4] overflow-hidden">
+                      {m.video ? (
+                        <video src={m.video} poster={m.poster} controls playsInline preload="none" className="absolute inset-0 h-full w-full object-cover" aria-label={m.alt} />
+                      ) : (
+                        <Image src={m.image!} alt={m.alt} fill sizes="(min-width:768px) 40vw, 100vw" className="object-cover" />
+                      )}
+                    </div>
+                    {m.inset && (
+                      <figure className="absolute -bottom-10 -right-4 w-[38%] border-4 border-onyx shadow-2xl md:-right-16">
+                        <div className="relative aspect-[3/4]">
+                          <Image src={m.inset.src} alt={m.inset.alt} fill sizes="200px" className="object-cover" />
+                        </div>
+                        <figcaption className="eyebrow bg-onyx px-2 pt-2 !text-[0.55rem] text-champagne">{m.inset.label}</figcaption>
+                      </figure>
                     )}
                   </div>
                 </Reveal>

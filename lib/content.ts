@@ -88,6 +88,7 @@ export const portfolio: MediaItem[] = [
   { id: "comp-profile", type: "image", src: P + "comp-profile.jpg", alt: "Lesley digitals: profile", caption: "Digitals: profile", categories: ["Commercial"], w: 596, h: 597 },
   { id: "vicarious", type: "video", src: V + "vicarious-carpet.mp4", poster: V + "vicarious-carpet.jpg", alt: "Lesley at the Vicarious Fashion Show step-and-repeat", caption: "Step-and-repeat, The Vicarious Fashion Show", categories: ["Fashion", "Behind the Scenes"], w: 720, h: 960 },
   { id: "pilates", type: "image", src: P + "pilates-studio.jpg", alt: "Lesley in a red set taking a mirror photo at a Pilates studio", caption: "Reformer morning", categories: ["Lifestyle"], w: 742, h: 1348 },
+  { id: "kitchen", type: "video", src: V + "kitchen-comp-card.mp4", poster: V + "kitchen-comp-card.jpg", alt: "Lesley shooting her own comp card at home with a tripod and ring light", caption: "The self-shot comp card", categories: ["Behind the Scenes"], w: 720, h: 960 },
   { id: "casting", type: "image", src: P + "casting-day-31.jpg", alt: "Lesley at a casting wearing number 31", caption: "Casting day, #31", categories: ["Behind the Scenes"], w: 854, h: 1360 },
   { id: "comp-full", type: "image", src: P + "comp-full-length.jpg", alt: "Lesley digitals: full length", caption: "Digitals: full length", categories: ["Commercial"], w: 498, h: 817 },
   { id: "finale", type: "video", src: V + "runway-finale.mp4", poster: V + "runway-finale.jpg", alt: "Show finale with confetti", caption: "Finale, Art Basel week", categories: ["Creative Campaigns", "Behind the Scenes"], w: 720, h: 960 },
@@ -111,18 +112,33 @@ export const reels = [
   { id: "carpet", src: V + "vicarious-carpet.mp4", poster: V + "vicarious-carpet.jpg", title: "Step-and-repeat", meta: "The Vicarious Fashion Show", tag: "Fashion" },
   { id: "venue", src: V + "venue-walkthrough.mp4", poster: V + "venue-walkthrough.jpg", title: "Before the doors open", meta: "Venue walkthrough", tag: "Behind the scenes" },
   { id: "finale", src: V + "runway-finale.mp4", poster: V + "runway-finale.jpg", title: "The finale", meta: "Confetti and celebration", tag: "Modeling" },
+  { id: "kitchen", src: V + "kitchen-comp-card.mp4", poster: V + "kitchen-comp-card.jpg", title: "Shooting my own comp card", meta: "Tripod, ring light, kitchen", tag: "Behind the scenes" },
   { id: "rehearsal", src: V + "casting-rehearsal.mp4", poster: V + "casting-rehearsal.jpg", title: "Rehearsal", meta: "Learning the walk", tag: "Behind the scenes" },
 ];
 
 /* ───────────────────────── Milestones (from Lesley's own captions) ───────────────────────── */
-export const milestones = [
+export type Milestone = {
+  id: string;
+  kicker: string;
+  title: string;
+  body: string;
+  alt: string;
+  image?: string;
+  video?: string;
+  poster?: string;
+  inset?: { src: string; alt: string; label: string };
+};
+
+export const milestones: Milestone[] = [
   {
     id: "casting",
     kicker: "The casting",
     title: "A tripod, a light and a kitchen.",
     body: "The day she heard about the casting call, Lesley set up a tripod and a single light in her kitchen and shot her own comp card. The next day she walked into the casting at HGAB Studios.",
-    image: P + "casting-day-31.jpg",
-    alt: "Lesley at the casting wearing number 31",
+    video: V + "kitchen-comp-card.mp4",
+    poster: V + "kitchen-comp-card.jpg",
+    alt: "Lesley's phone on a tripod beside a ring light, set up to shoot her own comp card",
+    inset: { src: P + "casting-day-31.jpg", alt: "Lesley at the casting the next day, wearing number 31", label: "The next day · #31" },
   },
   {
     id: "runway",
